@@ -1,0 +1,695 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PrimeVue Custom Theme */
+:root {
+  --p-primary-50: #fdf2f2;
+  --p-primary-100: #F0B5B5;
+  --p-primary-200: #D17070;
+  --p-primary-300: #c45050;
+  --p-primary-400: #b84040;
+  --p-primary-500: #AA3737;
+  --p-primary-600: #8a2c2c;
+  --p-primary-700: #6a2222;
+  --p-primary-800: #4a1818;
+  --p-primary-900: #2a0e0e;
+  
+  --p-surface-0: #ffffff;
+  --p-surface-50: #faf9f7;
+  --p-surface-100: #f5f3f0;
+  --p-surface-200: #e8e6e3;
+  --p-surface-300: #d1cfc9;
+  --p-surface-400: #a8a49c;
+  --p-surface-500: #7f7a70;
+  --p-surface-600: #5c5850;
+  --p-surface-700: #3d3a34;
+  --p-surface-800: #1a2f24;
+  --p-surface-900: #0F1F17;
+  
+  --p-text-color: #0F1F17;
+  --p-text-muted-color: rgba(15, 31, 23, 0.6);
+}
+
+/* PrimeVue Select Customization */
+.p-select {
+  @apply w-full rounded-xl border-2 border-soft-gray bg-white transition-all duration-200;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.p-select:not(.p-disabled):hover {
+  @apply border-rose-muted;
+}
+
+.p-select:not(.p-disabled).p-focus {
+  @apply border-rose ring-0;
+  box-shadow: 0 0 0 3px #fdf2f2;
+}
+
+.p-select .p-select-label {
+  @apply py-3 px-4 text-jade;
+}
+
+.p-select .p-select-label.p-placeholder {
+  @apply text-gray-400;
+}
+
+.p-select-dropdown {
+  @apply text-jade/50;
+}
+
+.p-select-overlay {
+  @apply rounded-xl border border-soft-gray shadow-large overflow-hidden mt-1;
+}
+
+.p-select-option {
+  @apply py-3 px-4 text-jade transition-colors;
+}
+
+.p-select-option:not(.p-disabled):not(.p-select-option-selected):hover {
+  @apply bg-rose-pale;
+}
+
+.p-select-option.p-select-option-selected {
+  @apply bg-rose text-white;
+}
+
+.p-select-option.p-select-option-selected:hover {
+  @apply bg-rose-light;
+}
+
+/* PrimeVue MultiSelect Customization */
+.p-multiselect {
+  @apply w-full rounded-xl border-2 border-soft-gray bg-white transition-all duration-200;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.p-multiselect:not(.p-disabled):hover {
+  @apply border-rose-muted;
+}
+
+.p-multiselect:not(.p-disabled).p-focus {
+  @apply border-rose ring-0;
+  box-shadow: 0 0 0 3px #fdf2f2;
+}
+
+.p-multiselect .p-multiselect-label {
+  @apply py-3 px-4 text-jade;
+}
+
+.p-multiselect-chip {
+  @apply bg-rose-pale text-rose rounded-lg px-2 py-1 text-sm;
+}
+
+.p-multiselect-overlay {
+  @apply rounded-xl border border-soft-gray shadow-large overflow-hidden mt-1;
+}
+
+/* PrimeVue DatePicker Customization */
+.p-datepicker {
+  @apply rounded-xl border-2 border-soft-gray bg-white transition-all duration-200;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+.p-datepicker:not(.p-disabled):hover {
+  @apply border-rose-muted;
+}
+
+.p-datepicker:not(.p-disabled).p-focus {
+  @apply border-rose ring-0;
+  box-shadow: 0 0 0 3px #fdf2f2;
+}
+
+.p-datepicker-input {
+  @apply py-3 px-4 text-jade rounded-xl;
+}
+
+.p-datepicker-panel {
+  @apply rounded-xl border border-soft-gray shadow-large overflow-hidden;
+}
+
+.p-datepicker-calendar td > span.p-datepicker-day-selected {
+  @apply bg-rose text-white;
+}
+
+.p-datepicker-calendar td > span:not(.p-disabled):not(.p-datepicker-day-selected):hover {
+  @apply bg-rose-pale;
+}
+
+/* Select Filter Input */
+.p-select-filter {
+  @apply py-2 px-3 text-sm border-b border-soft-gray rounded-none;
+}
+
+.p-select-filter:focus {
+  @apply outline-none ring-0 border-b-rose;
+}
+
+/* Select Empty Message */
+.p-select-empty-message {
+  @apply py-4 px-4 text-center text-jade/50 text-sm;
+}
+
+/* Select List */
+.p-select-list {
+  @apply py-1;
+}
+
+/* MultiSelect Customization */
+.p-multiselect-label-container {
+  @apply py-2.5 px-4;
+}
+
+.p-multiselect-token {
+  @apply bg-rose-pale text-rose rounded-lg px-2.5 py-1 text-sm font-medium mr-1;
+}
+
+.p-multiselect-token-icon {
+  @apply ml-1.5 text-rose/60 hover:text-rose;
+}
+
+.p-multiselect-overlay {
+  @apply rounded-xl border border-soft-gray shadow-large overflow-hidden mt-1;
+}
+
+.p-multiselect-header {
+  @apply p-3 border-b border-soft-gray bg-warm-gray/30;
+}
+
+.p-multiselect-option {
+  @apply py-2.5 px-4 text-jade transition-colors;
+}
+
+.p-multiselect-option:not(.p-disabled):hover {
+  @apply bg-rose-pale;
+}
+
+.p-multiselect-option.p-multiselect-option-selected {
+  @apply bg-rose/10;
+}
+
+.p-checkbox {
+  @apply w-5 h-5;
+}
+
+.p-checkbox .p-checkbox-box {
+  @apply w-5 h-5 rounded border-2 border-soft-gray transition-all;
+}
+
+.p-checkbox .p-checkbox-box.p-highlight {
+  @apply bg-rose border-rose;
+}
+
+.p-checkbox .p-checkbox-box .p-checkbox-icon {
+  @apply text-white;
+}
+
+/* Dropdown Trigger Arrow */
+.p-select-dropdown .p-icon {
+  @apply w-4 h-4 text-jade/40;
+}
+
+/* Animations */
+.p-select-overlay-enter-from,
+.p-select-overlay-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.p-select-overlay-enter-active,
+.p-select-overlay-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* PrimeVue Drawer/Sidebar Customization */
+.p-drawer {
+  @apply border-r border-soft-gray shadow-large;
+}
+
+.p-drawer-header {
+  @apply p-0;
+}
+
+.p-drawer-content {
+  @apply p-0;
+}
+
+.p-drawer-mask {
+  @apply bg-jade/50 backdrop-blur-sm;
+}
+
+/* PrimeVue Avatar */
+.p-avatar {
+  @apply transition-transform hover:scale-105;
+}
+
+/* PrimeVue Tooltip */
+.p-tooltip {
+  @apply text-xs;
+}
+
+.p-tooltip .p-tooltip-text {
+  @apply bg-jade text-white px-3 py-1.5 rounded-lg shadow-lg;
+}
+
+.p-tooltip .p-tooltip-arrow {
+  @apply border-jade;
+}
+
+/* PrimeVue Ripple */
+.p-ripple {
+  @apply overflow-hidden relative;
+}
+
+.p-ink {
+  @apply bg-rose/20;
+}
+
+/* PrimeVue Menu */
+.p-menu {
+  @apply rounded-xl border border-soft-gray shadow-large overflow-hidden;
+}
+
+.p-menu .p-menu-list {
+  @apply py-1;
+}
+
+.p-menu .p-menuitem {
+  @apply m-0;
+}
+
+.p-menu .p-menuitem-content {
+  @apply rounded-none;
+}
+
+.p-menu .p-menuitem-link {
+  @apply py-2.5 px-4 text-jade transition-colors;
+}
+
+.p-menu .p-menuitem-link:hover {
+  @apply bg-rose-pale;
+}
+
+.p-menu .p-menuitem-icon {
+  @apply text-jade/50 mr-2;
+}
+
+.p-menu .p-menuitem-text {
+  @apply text-sm;
+}
+
+/* Base Styles */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: #faf9f7;
+    color: #0F1F17;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #app {
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f3f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F0B5B5;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D17070;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #AA3737;
+  outline-offset: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Slide Down/Up for Menu */
+.slidedown {
+  animation-name: slidedown;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-in-out;
+}
+
+.slideup {
+  animation-name: slideup;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-in-out;
+}
+
+.animate-slidedown {
+  animation: slidedown 0.3s ease forwards;
+}
+
+.animate-slideup {
+  animation: slideup 0.3s ease forwards;
+}
+
+@keyframes slidedown {
+  0% {
+    max-height: 0;
+    opacity: 0;
+  }
+  100% {
+    max-height: 500px;
+    opacity: 1;
+  }
+}
+
+@keyframes slideup {
+  0% {
+    max-height: 500px;
+    opacity: 1;
+  }
+  100% {
+    max-height: 0;
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .animate-bounce-soft {
+    animation: bounce 1s ease-in-out infinite;
+  }
+
+  /* Stagger animations */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-rose {
+    background: linear-gradient(135deg, #AA3737 0%, #D17070 100%);
+  }
+
+  .bg-gradient-jade {
+    background: linear-gradient(135deg, #0F1F17 0%, #1a2f24 100%);
+  }
+
+  /* Pattern backgrounds */
+  .bg-pattern-dots {
+    background-image: radial-gradient(#F0B5B5 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .bg-pattern-grid {
+    background-image: linear-gradient(#e8e6e3 1px, transparent 1px),
+                      linear-gradient(90deg, #e8e6e3 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@layer components {
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 32px rgba(15, 31, 23, 0.16);
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-rose text-white px-6 py-3 rounded-xl font-medium transition-all duration-200 border-none cursor-pointer;
+  }
+
+  .btn-primary:hover {
+    @apply bg-rose-light -translate-y-0.5;
+  }
+
+  .btn-primary:active {
+    @apply translate-y-0;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-jade px-6 py-3 rounded-xl font-medium transition-all duration-200 border-2 border-soft-gray cursor-pointer;
+  }
+
+  .btn-secondary:hover {
+    @apply border-rose-muted bg-rose-pale;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full py-3.5 px-4 border-2 border-soft-gray rounded-xl text-base transition-all duration-200 bg-white;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .input-field:focus {
+    @apply outline-none border-rose;
+    box-shadow: 0 0 0 3px #fdf2f2;
+  }
+
+  .input-field::placeholder {
+    @apply text-gray-400;
+  }
+
+  /* Toast notifications */
+  .toast-container {
+    @apply fixed top-6 right-6 z-[9999] flex flex-col gap-3;
+  }
+
+  .toast {
+    @apply relative flex items-center gap-4 px-4 py-4 rounded-xl bg-white shadow-xl transition-all duration-300 overflow-hidden;
+    width: 360px;
+    border-left: 4px solid transparent;
+    box-shadow: 0 15px 45px -10px rgba(0, 0, 0, 0.15);
+  }
+
+  .toast-icon-wrapper {
+    @apply flex items-center justify-center w-10 h-10 rounded-full shrink-0 transition-colors duration-300;
+  }
+
+  .toast-content {
+    @apply flex-1 flex flex-col justify-center text-sm text-gray-700;
+  }
+
+  .toast-close {
+    @apply p-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors duration-200;
+  }
+
+  .toast-success {
+    @apply border-emerald-500;
+  }
+  .toast-success .toast-icon-wrapper {
+    @apply bg-emerald-100 text-emerald-600;
+  }
+
+  .toast-error {
+    @apply border-rose-500;
+  }
+  .toast-error .toast-icon-wrapper {
+    @apply bg-rose-100 text-rose-500;
+  }
+
+  .toast-warning {
+    @apply border-amber-500;
+  }
+  .toast-warning .toast-icon-wrapper {
+    @apply bg-amber-100 text-amber-600;
+  }
+
+  .toast-info {
+    @apply border-blue-500;
+  }
+  .toast-info .toast-icon-wrapper {
+    @apply bg-blue-100 text-blue-600;
+  }
+
+  /* Modal styles */
+  .modal-backdrop {
+    @apply fixed inset-0 z-[1000] flex items-center justify-center p-4;
+    background: rgba(15, 31, 23, 0.5);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl w-full max-h-[90vh] overflow-y-auto;
+    box-shadow: 0 8px 32px rgba(15, 31, 23, 0.16);
+    animation: slideUp 0.3s ease-out;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, #e8e6e3 25%, #f5f3f0 50%, #e8e6e3 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-rose {
+    @apply bg-rose-pale text-rose;
+  }
+
+  .badge-jade {
+    @apply bg-jade/10 text-jade;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-warning {
+    @apply bg-amber-100 text-amber-700;
+  }
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Evally Theme",
+  "description": "Style definition for Evally SaaS",
+  "colors": {
+    "primary": {
+      "main": "#460106",
+      "secondary": "#800513",
+      "detail": "#BF0C22"
+    },
+    "neutral": {
+      "main": "#0E0D0D",
+      "detail": "#242424",
+      "black": "#000000",
+      "white": "#FFFFFF"
+    },
+    "background": {
+      "main": "#EEEDED",
+      "detail": "#FCF2FF"
+    }
+  },
+  "typography": {
+    "fontFamily": "Raleway"
+  }
+}
+
