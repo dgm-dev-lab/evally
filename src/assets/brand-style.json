@@ -18,8 +18,10 @@
       "detail": "#FCF2FF"
     }
   },
+  "severity": {
+    "primary": "#460106"
+  },
   "typography": {
     "fontFamily": "Raleway"
   }
 }
-

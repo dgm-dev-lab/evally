@@ -9,8 +9,8 @@ const router = useRouter()
 const { login } = useAuth()
 const toast = useToast()
 
-const email = ref('pro@beauty.com')
-const password = ref('123456')
+const email = ref('seu-email-correto@exemplo.com') // <-- Altere para o seu e-mail
+const password = ref('sua-senha-correta') // <-- Altere para a sua senha
 const showPassword = ref(false)
 const isLoading = ref(false)
 
@@ -23,15 +23,18 @@ async function handleSubmit() {
   isLoading.value = true
   
   // Simulate API delay
-  await new Promise(resolve => setTimeout(resolve, 800))
-  
-  const result = login(email.value, password.value)
-  
-  if (result.success) {
-    toast.success('Bem-vinda de volta! ✨')
-    router.push('/agenda')
-  } else {
-    toast.error(result.message)
+  // await new Promise(resolve => setTimeout(resolve, 800)) // Pode remover a simulação
+
+  try {
+    const result = await login(email.value, password.value);
+    
+    if (result && result.success) {
+      toast.success('Bem-vinda de volta! ✨');
+      router.push('/agenda');
+    }
+  } catch (error) {
+    // RF-03: Tratamento de erro da API
+    toast.error(error.message || 'E-mail ou senha inválidos.')
   }
   
   isLoading.value = false
@@ -174,27 +177,15 @@ function loginWithGoogle() {
           <Button 
             type="submit"
             :label="isLoading ? 'Entrando...' : 'Entrar'"
+            severity="primary"
             :icon="isLoading ? 'pi pi-spin pi-spinner' : 'pi pi-sign-in'"
             :disabled="isLoading"
-            size="large"
+            class="w-full"
           />
+
         </form>
 
-        <!-- Divider -->
-        <div class="flex items-center gap-4 my-8">
-          <div class="flex-1 h-px bg-soft-gray"></div>
-          <span class="text-sm text-jade/50">ou continue com</span>
-          <div class="flex-1 h-px bg-soft-gray"></div>
-        </div>
-
-        <!-- Social Login -->
-        <Button 
-          @click="loginWithGoogle"
-          label="Continuar com Google"
-          icon="pi pi-google"
-          outlined
-          size="large"
-        />
+     
 
         <!-- Sign up link -->
         <p class="text-center mt-8 text-jade/60">
@@ -207,11 +198,10 @@ function loginWithGoogle() {
         <!-- Demo credentials -->
         <div class="mt-8 p-4 bg-rose-pale/50 rounded-xl border border-rose-muted/30">
           <p class="text-sm text-jade/70 text-center">
-            <span class="font-medium">Demo:</span> pro@beauty.com / 123456
+            <span class="font-medium">Dica:</span> Use as credenciais válidas do seu backend.
           </p>
         </div>
       </div>
     </div>
   </div>
 </template>
-

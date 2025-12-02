@@ -40,15 +40,37 @@ const app = createApp(App)
 app.use(router)
 app.use(VCalendar, {})
 app.use(PrimeVue, {
-  theme: {
-    preset: Aura,
-    options: {
-      prefix: 'p',
-      darkModeSelector: '.dark-mode',
-      cssLayer: false
+    theme: {
+        preset: Aura,
+        options: {
+            prefix: 'p',
+            darkModeSelector: '.dark-mode',
+            cssLayer: false
+        }
     }
-  }
 })
+
+const EvalliAura = {
+    ...Aura,
+    semantic: {
+        ...Aura.semantic,
+        primary: {
+            50: '#fef2f3',
+            100: '#fde5e7',
+            200: '#fbd0d4',
+            300: '#f7aeb5',
+            400: '#f28490',
+            500: '#e95163',
+            600: '#BF0C22', // Cor 'detail'
+            700: '#800513', // Cor 'secondary'
+            800: '#630711',
+            900: '#460106', // Cor 'main'
+            950: '#2c0003'
+        }
+    }
+}
+
+app.use(PrimeVue, { theme: { preset: EvalliAura } })
 app.use(ConfirmationService)
 
 // Register components globally

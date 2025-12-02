@@ -44,13 +44,16 @@ async function handleSubmit() {
 
   isLoading.value = true
   
-  await new Promise(resolve => setTimeout(resolve, 1000))
-  
-  const result = register(form.value)
-  
-  if (result.success) {
-    toast.success('Conta criada com sucesso! 🎉')
-    router.push('/agenda')
+  try {
+    const result = await register(form.value)
+    
+    if (result.success) {
+      toast.success('Conta criada com sucesso! 🎉')
+      router.push('/agenda')
+    }
+  } catch (error) {
+    // Exibe o erro vindo da API (ex: "E-mail já cadastrado")
+    toast.error(error.message)
   }
   
   isLoading.value = false
@@ -282,4 +285,3 @@ async function handleSubmit() {
     </div>
   </div>
 </template>
-
